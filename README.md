@@ -33,187 +33,68 @@ Whether users are planning their day, working through a focus session, reviewing
 ## ✨ Features
 
 ### 🎯 Focus Management
-
-- Start structured focus sessions
-- Pause and resume sessions
-- Complete focus sessions
-- Track remaining session time
-- Real-time session state
-- Focus heartbeat tracking
+- Structured focus sessions
+- Pause, resume, and completion
+- Real-time session tracking
 - Focus integrity tracking
-- Current-task tracking
-- Automatic focus-session events
-
----
 
 ### 🔄 Session Recovery
-
-FYNIX provides a recovery workflow when a planned focus session is missed or interrupted.
-
-- Detect missed focus sessions
-- Display session recovery options
-- Preserve remaining planned time
-- Add extra recovery time
-- Support custom recovery duration
-- Regenerate the schedule after recovery
-- Continue the user's planned workflow
-- Recover sessions without losing remaining task time
-
----
-
-
----
+- Detect missed sessions
+- Recover interrupted sessions
+- Preserve remaining task time
+- Reschedule recovered sessions
 
 ### 📋 Task Management
-
 - Create and manage tasks
-- Organize daily work
-- Prioritize tasks
-- Complete tasks
-- Track active tasks
-- Connect tasks with focus sessions
-
----
-
-
----
+- Prioritize and complete tasks
+- Link tasks with focus sessions
 
 ### 📅 Smart Scheduling
-
-- Generate structured schedules
+- Generate daily schedules
 - Organize tasks into time blocks
-- Plan focused work sessions
-- Review daily schedules
-- Persist schedule information
-
----
-
-
----
+- Manage planned focus sessions
 
 ### 📊 Productivity Analytics
-
 - Focus statistics
-- Focus hours
 - Productivity trends
 - Streak tracking
-- Focus integrity
 - Session analytics
-- Weekly productivity information
-- Cached analytics responses
-
----
-
-
----
 
 ### 🔐 Authentication
-
-- User registration
-- User login
-- JWT-based authentication
+- User registration and login
+- JWT authentication
 - Protected API routes
-- Session validation
-- Persistent authentication
-- Logout support
-
-Authentication persists across application restarts so users do not need to repeatedly sign in during normal use.
-
----
-
-
----
+- Persistent sessions
 
 ### ⚡ Redis Infrastructure
-
-Redis is used to provide fast temporary and realtime infrastructure.
-
-It supports:
-
 - Analytics caching
 - Distributed locks
-- API rate limiting
-- User presence
-- Socket.IO pub/sub
-- Temporary realtime state
-
-MongoDB remains the persistent source of truth for application data.
-
----
-
-
----
+- Rate limiting
+- Realtime state management
 
 ### 🔄 Realtime Communication
+- Socket.IO integration
+- Live focus events
+- Session recovery events
+- Realtime overlay updates
 
-FYNIX uses Socket.IO for realtime communication between the desktop application and backend.
-
-Realtime functionality includes:
-
-- Focus session events
-- Heartbeats
-- User presence
-- Session recovery
-- Focus completion
-- Voice check-ins
-- Overlay communication
-- Realtime application updates
-
----
-
-
----
-
-### 🎙️ Local Voice Interaction
-
-FYNIX includes a local speech-processing pipeline.
-
-```text
-Microphone
-    ↓
-Electron
-    ↓
-Voice Upload
-    ↓
-Local FastAPI Service
-    ↓
-faster-whisper
-    ↓
-Speech-to-Text
-    ↓
-FYNIX
-```
-
-The voice service runs locally and is packaged with the Windows application using PyInstaller.
-
-### 🔊 Native Text-to-Speech
-
-FYNIX supports native speech output for voice interactions and focus check-ins.
-
-- Native desktop text-to-speech
-- Spoken focus check-ins
-- Voice feedback during focus sessions
-
+### 🎙️ Voice Interaction
+- Local speech-to-text
+- Voice-based check-ins
+- Native text-to-speech
+- Local Whisper processing
 
 ### 🖥️ Desktop Application
-
-The complete FYNIX experience is provided through Electron.
-
-- Dashboard
-- Focus interface
-- Analytics
-- Settings
-- Voice overlay
-- Notifications
-- Voice interaction
-- Native text-to-speech
+- Electron-based desktop app
+- Focus overlay
+- Desktop notifications
 - Windows installer
 
 ## 🏗️ Architecture
 
 The following diagram illustrates how FYNIX connects the Electron desktop application with the Node.js backend, MongoDB, Redis, Socket.IO, and the local Whisper voice service.
 
-![FYNIX Architecture](assets/architecture.png)
+![FYNIX Architecture](assets/Architecture.png)
 
 
 ## 📸 Screenshots
@@ -303,21 +184,19 @@ The voice overlay provides realtime focus check-ins while FYNIX is running in th
 - NSIs
 
 
-## 📦 Download FYNIX
+## 📥 Download FYNIX
 
-The latest Windows installer is available from the project's GitHub Releases page.
+### 🪟 Windows
 
-- Windows
+**[⬇️ Download FYNIX for Windows](https://github.com/Deepthi-M555/Focus-Companion-/releases/latest)**
 
-Download:
+Download the latest Windows installer from GitHub Releases:
 
-```bash
-FYNIX Setup 1.0.0.exe
-```
+`FYNIX Setup 1.0.0.exe`
 
-The installer provides the FYNIX Windows desktop application and its packaged local voice service.
+> FYNIX is currently available for Windows only.
 
-The unpacked build inside release/win-unpacked/ is intended primarily for local testing and is not required for normal users.
+The repository may also contain the unpacked Windows build for development/testing purposes.
 
 
 ## 🚀 Getting Started
